@@ -38,8 +38,8 @@ export default function Navbar() {
         transition: 'all .3s ease',
       }}
     >
-      <Toolbar sx={{ maxWidth: 1200, width: '100%', mx: 'auto', px: { xs: 2, md: 3 } }}>
-        <Typography
+        <Toolbar sx={{ maxWidth: 1200, width: '100%', mx: 'auto', px: { xs: 2, md: 4 }, minHeight: 60 }}>
+          <Typography
           variant="h6"
           sx={{ fontWeight: 800, letterSpacing: 0.5, flexGrow: 1, cursor: 'pointer' }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

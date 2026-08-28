@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography'
 export default function Section({ id, title, subtitle, children }) {
   return (
     <Box component="section" id={id} sx={{ py: { xs: 5, md: 7 } }}>
-      <Container maxWidth="xlg">
+      <Container maxWidth="lg" sx={{ px: { xs: 3, md: 6 } }}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
