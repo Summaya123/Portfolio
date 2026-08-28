@@ -37,7 +37,7 @@ npm run build    # production build into /dist
 
 ## Deploy
 
-This repo is wired for **Netlify** continuous deployment via `netlify.toml` (build: `npm run build`, publish: `dist`). Connect it to Netlify → Import from Git → every `git push` redeploys automatically.
+This repo has deployed on  **Netlify**
 
 ## Contact
 
