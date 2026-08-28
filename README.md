@@ -25,7 +25,7 @@ I'm **Summaya Asif**, an aspiring **MERN Stack Developer** and a 5th-semester BS
 
 ## Live Demo
 
-🔗 [https://YOUR-SITE.netlify.app  *(replace with your Netlify URL after deploy)*](https://summayasportfolio.netlify.app/)
+🔗 [https://summayasportfolio.netlify.app/]
 
 ## Run Locally
 
