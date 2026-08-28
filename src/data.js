@@ -24,8 +24,8 @@ export const about = {
   highlights: [
     { label: 'CGPA', value: '3.79' },
     { label: 'Semester', value: '5th' },
-    { label: 'Internship', value: 'JS Bank' },
-    { label: 'Stack', value: 'MERN' },
+    { label: '@JS BANK', value: 'Ex Intern' },
+    { label: 'Developer', value: 'Aspiring MERN Stack ' },
   ],
   coreSkills:
     'React.js | Node.js | Express.js | MongoDB | JavaScript | Tailwind CSS | MUI | REST APIs | Git',
@@ -33,7 +33,7 @@ export const about = {
 
 export const experiences = [
   {
-    role: 'MERN Stack Development Intern',
+    role: 'Software Engineer Intern',
     company: 'JS Bank — Clifton (Forum Mall), 7th Floor',
     period: '2025 · 6-Week Internship',
     points: [
@@ -100,11 +100,11 @@ export const projects = [
 
 export const certifications = [
   {
-    title: 'Add your certificate title here',
-    issuer: 'Add issuer / platform',
+    title: 'Introduction to Generative AI using Gemini and LangChain',
+    issuer: 'BUAIC',
     year: '2025',
     link: 'https://www.linkedin.com/feed/update/urn:li:activity:7462072818067730432/',
-    note: 'Edit the title and issuer in src/data.js — the credential opens via the button below.',
+    note: 'I attended a workshop on “Introduction to Generative AI using Gemini and LangChain".It was a great learning experience where I explored the basics of Generative AI, prompt engineering, and AI application development using modern tools and frameworks.'
   },
 ]
 

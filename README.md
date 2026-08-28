@@ -16,7 +16,7 @@ I'm **Summaya Asif**, an aspiring **MERN Stack Developer** and a 5th-semester BS
 
 - Hero (name, role, toolkit icons)
 - About
-- Experience (JS Bank internship)
+- Experience (Ex Intern @JS Bank)
 - Education
 - Skills
 - Projects (SMART-CHEF, JS Bank Dashboard, Kingdom Conquest Game)

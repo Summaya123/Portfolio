@@ -9,13 +9,15 @@ export default function Certifications() {
     <Section
       id="certifications"
       title="Certifications"
-      subtitle="Continuous learning — add your credentials here."
+     
     >
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+          gridTemplateColumns: '1fr',
           gap: 3,
+          maxWidth: 760,
+          mx: 'auto',
         }}
       >
         {certifications.map((c) => (
