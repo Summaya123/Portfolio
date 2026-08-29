@@ -35,7 +35,7 @@ export const experiences = [
   {
     role: 'Software Engineer Intern',
     company: 'JS Bank — Clifton (Forum Mall), 7th Floor',
-    period: '2025 · 6-Week Internship',
+    period: '2026 · 6-Week Internship',
     points: [
       'Built an interactive back-office dashboard using MUI, Tailwind CSS, React.js and Node.js.',
       'Gained practical exposure to component-based architecture, application state management, and connecting front-end interfaces with back-end systems.',
