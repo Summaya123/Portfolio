@@ -32,11 +32,21 @@ export default function Education() {
                 </Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1 }}>
                   <Chip label={e.period} size="small" variant="outlined" />
-                  <Chip
-                    label={e.detail}
-                    size="small"
-                    sx={{ background: 'rgba(124,58,237,0.15)', color: '#cbb6ff' }}
-                  />
+                  <Box
+                    sx={{
+                      background: 'rgba(124,58,237,0.15)',
+                      color: '#cbb6ff',
+                      px: 1.5,
+                      py: 0.5,
+                      borderRadius: 999,
+                      fontSize: '0.8rem',
+                      maxWidth: '100%',
+                      overflowWrap: 'break-word',
+                      wordBreak: 'break-word',
+                    }}
+                  >
+                    {e.detail}
+                  </Box>
                 </Stack>
               </Box>
             </Stack>

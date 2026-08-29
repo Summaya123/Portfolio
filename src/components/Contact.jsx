@@ -10,6 +10,7 @@ import {
   Paper,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from '@mui/material'
 import EmailIcon from '@mui/icons-material/Email'
@@ -18,12 +19,15 @@ import GitHubIcon from '@mui/icons-material/GitHub'
 import PhoneIcon from '@mui/icons-material/Phone'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
 import SendIcon from '@mui/icons-material/Send'
+import ContentCopyIcon from '@mui/icons-material/ContentCopy'
+import CheckIcon from '@mui/icons-material/Check'
 import Section from './Section.jsx'
 import { profile } from '../data.js'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [copied, setCopied] = useState('')
 
   const update = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
@@ -37,11 +41,22 @@ export default function Contact() {
     setSent(true)
   }
 
+  const copy = async (key, value) => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(key)
+      setTimeout(() => setCopied(''), 1500)
+    } catch {
+      /* clipboard not available */
+    }
+  }
+
   const socials = [
-    { icon: EmailIcon, label: profile.email, href: `mailto:${profile.email}` },
-    { icon: LinkedInIcon, label: 'LinkedIn', href: profile.linkedin },
-    { icon: GitHubIcon, label: 'GitHub', href: profile.github },
-    { icon: PhoneIcon, label: profile.phone, href: `tel:${profile.phone}` },
+    { key: 'email', icon: EmailIcon, label: profile.email, value: profile.email, href: `mailto:${profile.email}` },
+    { key: 'linkedin', icon: LinkedInIcon, label: 'LinkedIn', value: profile.linkedin, href: profile.linkedin },
+    { key: 'github', icon: GitHubIcon, label: 'GitHub', value: profile.github, href: profile.github },
+    { key: 'phone', icon: PhoneIcon, label: profile.phone, value: profile.phone, href: `tel:${profile.phone}` },
+    { key: 'location', icon: LocationOnIcon, label: profile.location, value: profile.location, href: null, copy: false },
   ]
 
   return (
@@ -54,45 +69,51 @@ export default function Contact() {
         <Grid container spacing={4}>
           <Grid item xs={12} md={5}>
             <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
-              Let's build something together
+              Let's connect
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.7 }}>
               Whether you have a project in mind or want to hire, drop a message and
               I'll get back to you.
             </Typography>
             <Stack spacing={1.5}>
-              {socials.map((s) => (
-                <Stack key={s.label} direction="row" spacing={1.5} alignItems="center">
-                  <IconButton
-                    href={s.href}
-                    target={s.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener"
-                    sx={{
-                      background: 'rgba(124,58,237,0.15)',
-                      color: '#cbb6ff',
-                      '&:hover': { background: 'rgba(124,58,237,0.3)' },
-                    }}
-                  >
-                    <s.icon />
-                  </IconButton>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {s.label}
-                  </Typography>
-                </Stack>
-              ))}
-              <Stack direction="row" spacing={1.5} alignItems="center">
-                <IconButton
-                  sx={{
-                    background: 'rgba(37,99,235,0.15)',
-                    color: '#bcd2ff',
-                  }}
-                >
-                  <LocationOnIcon />
-                </IconButton>
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {profile.location}
-                </Typography>
-              </Stack>
+              {socials.map((s) => {
+                const Icon = s.icon
+                return (
+                  <Stack key={s.key} direction="row" spacing={1.5} alignItems="center">
+                    <IconButton
+                      href={s.href || undefined}
+                      target={s.href && s.href.startsWith('http') ? '_blank' : undefined}
+                      rel="noopener"
+                      sx={{
+                        background: 'rgba(124,58,237,0.15)',
+                        color: '#cbb6ff',
+                        '&:hover': { background: 'rgba(124,58,237,0.3)' },
+                      }}
+                    >
+                      <Icon />
+                    </IconButton>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', flex: 1, overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+                      {s.label}
+                    </Typography>
+                    {s.copy !== false && (
+                      <Tooltip title={copied === s.key ? 'Copied!' : 'Copy'}>
+                        <IconButton
+                          size="small"
+                          onClick={() => copy(s.key, s.value)}
+                          aria-label={`copy ${s.key}`}
+                          sx={{ color: 'text.secondary' }}
+                        >
+                          {copied === s.key ? (
+                            <CheckIcon fontSize="small" sx={{ color: '#86efac' }} />
+                          ) : (
+                            <ContentCopyIcon fontSize="small" />
+                          )}
+                        </IconButton>
+                      </Tooltip>
+                    )}
+                  </Stack>
+                )
+              })}
             </Stack>
           </Grid>
 

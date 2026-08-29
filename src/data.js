@@ -25,7 +25,7 @@ export const about = {
     { label: 'CGPA', value: '3.79' },
     { label: 'Semester', value: '5th' },
     { label: '@JS BANK', value: 'Ex Intern' },
-    { label: 'Developer', value: 'Aspiring MERN Stack ' },
+    { label: 'Developer', value: ' MERN Stack ' },
   ],
   coreSkills:
     'React.js | Node.js | Express.js | MongoDB | JavaScript | Tailwind CSS | MUI | REST APIs | Git',

@@ -1,4 +1,4 @@
-import { Box, Button, Chip, Divider, Paper, Stack, Typography } from '@mui/material'
+import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import LocationOnIcon from '@mui/icons-material/LocationOn'
 import PhoneIcon from '@mui/icons-material/Phone'
@@ -16,7 +16,7 @@ export default function About() {
           spacing={5}
           alignItems={{ xs: 'flex-start', md: 'center' }}
         >
-          <Box sx={{ flex: 1 }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             {about.bio.map((p, i) => (
               <Typography
                 key={i}
@@ -65,26 +65,39 @@ export default function About() {
           <Box
             sx={{
               width: '100%',
-              maxWidth: 320,
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 2,
+              maxWidth: 360,
+              mx: { xs: 'auto', md: 'inherit' },
             }}
           >
-            {about.highlights.map((h) => (
-              <Paper
-                key={h.label}
-                className="glass"
-                sx={{ p: 2.5, textAlign: 'center', borderRadius: 3 }}
-              >
-                <Typography variant="h4" className="gradient-text" sx={{ fontWeight: 800 }}>
-                  {h.value}
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
-                  {h.label}
-                </Typography>
-              </Paper>
-            ))}
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(2, 1fr)' },
+                gap: 2,
+              }}
+            >
+              {about.highlights.map((h) => (
+                <Paper
+                  key={h.label}
+                  className="glass"
+                  sx={{ p: 2.5, textAlign: 'center', borderRadius: 3, minWidth: 0 }}
+                >
+                  <Typography
+                    variant="h4"
+                    className="gradient-text"
+                    sx={{ fontWeight: 800, fontSize: { xs: '1.5rem', md: '1.9rem' }, lineHeight: 1.3, pb: 0.3, overflowWrap: 'break-word' }}
+                  >
+                    {h.value}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ color: 'text.secondary', mt: 0.5, overflowWrap: 'break-word' }}
+                  >
+                    {h.label}
+                  </Typography>
+                </Paper>
+              ))}
+            </Box>
           </Box>
         </Stack>
       </Paper>

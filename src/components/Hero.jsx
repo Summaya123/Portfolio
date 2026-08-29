@@ -123,10 +123,16 @@ export default function Hero() {
                 {profile.name}
               </Typography>
               <Typography
-                variant="h3"
-                sx={{ mt: 1.5, fontWeight: 700, color: '#cbb6ff', fontSize: { xs: 26, md: 38 } }}
+                variant="h4"
+                sx={{ mt: 1.5, fontWeight: 700, color: '#cbb6ff', fontSize: { xs: 22, md: 34 }, lineHeight: 1.4 }}
               >
                 Aspiring MERN Stack Developer
+              </Typography>
+              <Typography
+                variant="subtitle1"
+                sx={{ mt: 1, color: 'text.secondary', fontWeight: 600, fontSize: { xs: 15, md: 18 } }}
+              >
+                Currently in 5th Semester · BS IT, Bahria University
               </Typography>
               <Typography
                 variant="h6"
